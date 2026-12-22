@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Computational beam analysis and structural design — Mechanics of Solids project."><title>Computational Beam Analysis | Shylee Drillings</title><link rel="stylesheet" href="/style.css"><script src="/beam-analysis.js" defer></script></head>
+<body>
+<header class="site-header"><a class="brand" href="/" aria-label="Shylee Drillings home">Hello!</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/resume/">Resume</a></nav></header>
+<main class="page beam-project">
+<a href="/projects/" class="back-link">All projects</a>
+<header class="project-title beam-title"><p class="project-category">Mechanics of Solids</p><h1>Computational Beam Analysis &amp; Structural Design</h1></header>
+<section class="beam-overview" aria-label="Project overview">
+  <div><p>For my Mechanics of Solids final project, I developed a Python program to automate beam deflection analysis across multiple materials and cross-sectional geometries. I used computational results to evaluate material and dimensional configurations for a high-rise infinity pool design.</p>
+  <p>The interactive demonstration showcases how these engineering calculations can inform data-driven material and design decisions.</p></div>
+  <a class="pill secondary" href="/assets/lab5.py" download="lab5.py">Download Python code</a>
+</section>
+<section class="beam-tool" id="beam-studio" aria-labelledby="beam-tool-title">
+  <header class="beam-tool-header"><div><h2 id="beam-tool-title">Beam Analysis &amp; Material Selection Tool</h2><p>Three-point bending · Illustrative academic model</p></div><span class="beam-tool-tag">Interactive demo</span></header>
+  <div class="beam-tool-grid">
+    <div class="beam-inputs">
+      <h3>Beam configuration</h3>
+      <div class="parameters">
+        <label class="field">Cross-section<select id="beam-shape"><option value="rectangle">Rectangular beam</option><option value="circle">Circular rod</option><option value="ibeam_strong">I-beam (strong axis)</option><option value="ibeam_weak">I-beam (weak axis)</option></select></label>
+        <label class="field"><span class="value-line">Applied load <strong id="beam-load-label">100 N</strong></span><input type="range" id="beam-load" min="10" max="200" step="5" value="100"></label>
+        <label class="field"><span class="value-line">Beam span <strong id="beam-span-label">300 mm</strong></span><input type="range" id="beam-span" min="100" max="500" step="10" value="300"></label>
+        <label class="field"><span class="value-line"><span id="beam-width-name">Width</span><strong id="beam-width-label">20 mm</strong></span><input type="range" id="beam-width" min="10" max="40" value="20"></label>
+        <label class="field" id="beam-height-field"><span class="value-line">Height <strong id="beam-height-label">15 mm</strong></span><input type="range" id="beam-height" min="10" max="40" value="15"></label>
+      </div>
+      <div class="beam-diagram-wrap"><svg class="beam-diagram" viewBox="0 0 440 130" role="img" aria-label="Simply supported beam with a load at its center, schematic">
+        <path d="M35 76 H405" stroke="#c5d0d0" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+        <path d="M35 76 L22 99 H48 Z M405 76 L392 99 H418 Z" stroke="#526363" fill="#edf2f2" stroke-width="1.5"/>
+        <path id="beam-deflected" d="M35 76 Q220 104 405 76" stroke="#465f63" stroke-width="4" fill="none"/>
+        <path d="M220 10 V55 M213 45 L220 55 L227 45" stroke="#172b2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text id="beam-svg-load" x="232" y="25">100 N</text>
+        <path d="M35 115 H405 M35 109 V121 M405 109 V121" stroke="#7a8989" fill="none"/>
+        <text id="beam-svg-span" text-anchor="middle" x="220" y="111" stroke="#fff" stroke-width="5" paint-order="stroke">300 mm</text>
+      </svg><p class="beam-small">Schematic: bending exaggerated for visibility.</p></div>
+    </div>
+    <div class="beam-output">
+      <div class="beam-best" aria-live="polite"><p>Lowest predicted deflection</p><div><h3 id="beam-best">Steel</h3><span id="beam-best-value">0.050 mm predicted center deflection</span></div></div>
+      <div class="beam-compare-heading"><h3>Material comparison</h3><p>Deflection (mm) · Lower is stiffer</p></div>
+      <div id="beam-results" role="group" aria-label="Predicted deflection by material"></div>
+      <p class="beam-small" id="beam-shape-foot">Same beam dimensions and load for all materials.</p>
+    </div>
+  </div>
+  <footer class="beam-tool-footer">This browser demonstration adapts the original Python calculations and uses illustrative elastic moduli, not experimental results. This classroom model compares stiffness only; it is not a structural safety assessment.</footer>
+</section>
+<div class="project-page-footer"><a class="pill secondary" href="/projects/">All projects</a></div>
+</main>
+<footer class="footer"><h2>Please reach out!</h2><div class="contact"><a class="email" href="mailto:shylee.drillings@duke.edu">shylee.drillings@duke.edu</a><a class="secondary-email" href="mailto:smdrillings@gmail.com">smdrillings@gmail.com</a><a class="linkedin" href="https://www.linkedin.com/in/shylee-drillings/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+</body></html>
