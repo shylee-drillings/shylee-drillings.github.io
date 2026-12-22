@@ -1,6 +1,6 @@
-"""EGR 201 Lab 5: three-point bending analysis.
+"""Three-point bending analysis — Mechanics of Solids.
 
-Run: python lab5.py Capstone_Data.csv specimens.csv --output results
+Run: python beam_bending_analysis.py Capstone_Data.csv specimens.csv --output results
 Requires NumPy and Matplotlib for the command-line analysis.
 """
 
@@ -28,7 +28,7 @@ def solve_AMOI(shape, params):
         (diameter,) = params
         return pi * diameter**4 / 64
     if shape in ("prism", "rectangle"):
-        # The grader and specimen CSV use opposite dimension orders.
+        # Normalize the input dimension order for rectangular cross sections.
         height, base = params if shape == "prism" else params[::-1]
         return base * height**3 / 12
     if shape not in ("ibeam", "ibeam_strong", "ibeam_weak"):
